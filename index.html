@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduSpark - a student learning platform for courses, study materials and practice quizzes.">
+    <title>EduSpark - Student Learning Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="#home">Edu<span>Spark.</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#materials">Study Materials</a></li>
+                <li><a href="#quiz">Practice Quiz</a></li>
+                <li><a href="#api">Coding Joke</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home -->
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="tagline">WELCOME TO EDUSPARK</p>
+                <h1>Learn Smart.<br>Grow Faster.<br><span>Shine Brighter.</span></h1>
+                <p class="hero-description">Discover new skills, explore courses and make your learning journey more exciting.</p>
+                <a href="#courses" class="main-btn">Start Learning →</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900" alt="Students learning together">
+            </div>
+        </section>
+
+        <!-- Courses -->
+        <section id="courses" class="section">
+            <p class="section-tag">EXPLORE AND LEARN</p>
+            <h2>Our Popular Courses</h2>
+            <div class="course-container">
+                <article class="course-card"><div class="course-icon">🌐</div><h3>HTML &amp; CSS</h3><p>Learn to create beautiful and responsive websites.</p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">Explore Course →</a></article>
+                <article class="course-card"><div class="course-icon">⚡</div><h3>JavaScript</h3><p>Learn programming and create interactive websites.</p><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">Explore Course →</a></article>
+                <article class="course-card"><div class="course-icon">🐍</div><h3>Python</h3><p>Start coding with one of the popular programming languages.</p><a href="https://www.python.org/about/gettingstarted/" target="_blank" rel="noopener">Explore Course →</a></article>
+                <article class="course-card"><div class="course-icon">☕</div><h3>Java</h3><p>Understand object-oriented programming with Java.</p><a href="https://dev.java/learn/" target="_blank" rel="noopener">Explore Course →</a></article>
+                <article class="course-card"><div class="course-icon">💻</div><h3>C Programming</h3><p>Build strong programming fundamentals.</p><a href="https://www.learn-c.org/" target="_blank" rel="noopener">Explore Course →</a></article>
+                <article class="course-card"><div class="course-icon">🚀</div><h3>C++ Programming</h3><p>Explore OOP concepts and problem solving.</p><a href="https://www.learncpp.com/" target="_blank" rel="noopener">Explore Course →</a></article>
+            </div>
+        </section>
+
+        <!-- Study Materials -->
+        <section id="materials" class="section materials">
+            <p class="section-tag">LEARN ANYTIME</p>
+            <h2>Study Materials</h2>
+            <div class="material-container">
+                <article class="material-card"><h3>📘 HTML Notes</h3><p>Learn HTML tags, elements and webpage structure.</p><a href="https://www.w3schools.com/html/" target="_blank" rel="noopener">Read Notes →</a></article>
+                <article class="material-card"><h3>📗 CSS Notes</h3><p>Understand styling, colors, layouts and responsive design.</p><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">Read Notes →</a></article>
+                <article class="material-card"><h3>📙 JavaScript Notes</h3><p>Study variables, functions, events and DOM concepts.</p><a href="https://www.w3schools.com/js/" target="_blank" rel="noopener">Read Notes →</a></article>
+                <article class="material-card"><h3>📕 Python Notes</h3><p>Understand Python basics and programming concepts.</p><a href="https://www.w3schools.com/python/" target="_blank" rel="noopener">Read Notes →</a></article>
+            </div>
+        </section>
+
+        <!-- Multi-question Quiz -->
+        <section id="quiz" class="section quiz-section">
+            <p class="section-tag">TEST YOUR KNOWLEDGE</p>
+            <h2>Interactive Practice Quiz</h2>
+            <div class="quiz-box">
+                <div class="quiz-topline">
+                    <span id="questionCounter">Question 1 of 5</span>
+                    <span id="scoreCounter">Score: 0</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                <h3 id="questionText">Loading question...</h3>
+                <div id="answerOptions" class="answer-options"></div>
+                <p id="quiz-result" class="quiz-result" aria-live="polite"></p>
+                <div class="quiz-actions">
+                    <button type="button" id="nextQuestionBtn" disabled>Next Question →</button>
+                    <button type="button" id="restartQuizBtn" class="secondary-btn" hidden>Restart Quiz</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- External API -->
+        <section id="api" class="section api-section">
+            <p class="section-tag">A LITTLE CODING FUN</p>
+            <h2>Programming Joke of the Moment</h2>
+            <div class="joke-box">
+                <div class="joke-icon">💡</div>
+                <p id="jokeText" aria-live="polite">Click the button to fetch a programming joke from an online API.</p>
+                <p id="jokeDelivery" class="joke-delivery"></p>
+                <button type="button" id="jokeButton">Get a New Joke</button>
+                <p class="api-note">Jokes are loaded from the public JokeAPI using JavaScript Fetch.</p>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section contact-section">
+            <p class="section-tag">GET IN TOUCH</p>
+            <h2>Contact Us</h2>
+            <div class="contact-box">
+                <form id="contactForm">
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                    <input type="text" id="subject" placeholder="Enter subject" required>
+                    <textarea id="message" placeholder="Write your message" required></textarea>
+                    <button type="submit">Send Message</button>
+                    <p id="form-result" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <h2>Edu<span>Spark.</span></h2>
+        <p>Learn Smart. Grow Faster. Shine Brighter.</p>
+        <p>© 2026 EduSpark. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
